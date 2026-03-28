@@ -1,0 +1,27 @@
+[
+  {
+    "id": 1,
+    "title": "iPhone 9",
+    "expectedPrice": 549
+  },
+  {
+    "id": 2,
+    "title": "iPhone X",
+    "expectedPrice": 899
+  },
+  {
+    "id": 3,
+    "title": "Samsung Universe 9",
+    "expectedPrice": 1249
+  },
+  {
+    "id": 4,
+    "title": "OPPOF19",
+    "expectedPrice": 280
+  },
+  {
+    "id": 9999,
+    "title": "Non-existent product",
+    "expectedPrice": 0
+  }
+]

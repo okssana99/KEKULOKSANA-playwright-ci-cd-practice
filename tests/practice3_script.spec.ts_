@@ -1,0 +1,77 @@
+import { expect, test } from "@playwright/test";
+
+test("Мій перший сценарій навігації", async ({ page }, testInfo) => {
+  //Перехід на потрібну сторінку
+  await page.goto("https://uk.legacy.reactjs.org/");
+
+  // Скріншот та прикріплення до trace
+  const screenshot1 = await page.screenshot();
+  await testInfo.attach("screenshot-1", {
+    body: screenshot1,
+    contentType: "image/png",
+  });
+
+  //-----------------------------------------------------------------
+
+  //Пошук елемента на сторінці
+
+  //1. locator:
+
+  //locator через CSS #id
+  const searchById = page.locator("#algolia-doc-search");
+
+  //2. role
+  //через спеціальну role якщо така є у вашого об'єкту
+
+  const searchByRole = page.getByRole("combobox", { name: "Пошук документів" });
+
+  //-----------------------------------------------------------------
+
+  //Перевірка наявності та видимості
+  await expect(searchById).toBeVisible();
+  await expect(searchByRole).toBeVisible();
+
+  //-----------------------------------------------------------------
+
+  //ЗАПОВНЕННЯ ПОЛЯ
+
+  // Далі працюємо з будь яким об'єктом що посилається на знайдений елемент і був записаний у наші константи
+
+  // .fill - найефективніший спосіб введення, він очищає поле і вставляє текст
+  await searchByRole.fill("Playwright automation");
+
+  // Скріншот та прикріплення до trace
+  const screenshot2 = await page.screenshot();
+  await testInfo.attach("screenshot-2", {
+    body: screenshot2,
+    contentType: "image/png",
+  });
+
+  //надалі це краще робити одразу через ланцюжок викликів, наприклад:
+  //await page.locator('#id').fill(text)
+
+  //-----------------------------------------------------------------
+
+  //ВВІД ДАНИХ
+
+  // Емуляція натискання клавіші Enter
+  await searchByRole.press("Enter");
+
+  // Скріншот та прикріплення до trace
+  const screenshot3 = await page.screenshot();
+  await testInfo.attach("screenshot-3", {
+    body: screenshot3,
+    contentType: "image/png",
+  });
+
+  //-----------------------------------------------------------------
+
+  //Очікування
+
+  // Додайте до кожного отриманого елементу очікування, що він буде присутнім на сторінці.
+
+  //якщо тест проходить добре - спробуйте змінити локатор так, щоб він не знаходив елемент і подивіться на результат тесту.
+  //Ви побачите, що тест не пройшов і будете перенаправлені у show-report, де буде інформація, що елемент не знайдений.
+
+  //-----------------------------------------------------------------
+});
